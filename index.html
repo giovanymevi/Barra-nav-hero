@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>amandarina.cl | Diseño Futurista</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+      
+      :root {
+        --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --navbar-bg: rgba(255, 255, 255, 0.95);
+        --text-color: #333;
+        --button-bg: rgb(0 107 179);
+        --button-text: white;
+        --dropdown-bg: white;
+        --dropdown-hover: #f0f0f0;
+        --hero-overlay: rgba(0, 0, 0, 0.5);
+        --section-bg: white;
+        --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      [data-theme="dark"] {
+        --bg-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        --navbar-bg: rgba(20, 20, 30, 0.95);
+        --text-color: #fff;
+        --button-bg: #00d4ff;
+        --button-text: #1a1a2e;
+        --dropdown-bg: #2a2a3a;
+        --dropdown-hover: #3a3a4a;
+        --hero-overlay: rgba(0, 0, 0, 0.7);
+        --section-bg: #1e1e2e;
+        --shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+      }
+
+      body {
+        font-family: 'Space Grotesk', sans-serif;
+        background: var(--bg-gradient);
+        margin: 0;
+        min-height: 100vh;
+        color: var(--text-color);
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Partículas animadas */
+      .particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .particle {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        pointer-events: none;
+        animation: float 6s infinite;
+      }
+
+      @keyframes float {
+        0%, 100% {
+          transform: translateY(0) translateX(0);
+          opacity: 0.3;
+        }
+        25% {
+          transform: translateY(-20px) translateX(10px);
+          opacity: 0.6;
+        }
+        50% {
+          transform: translateY(20px) translateX(-10px);
+          opacity: 0.2;
+        }
+        75% {
+          transform: translateY(-10px) translateX(20px);
+          opacity: 0.4;
+        }
+      }
+
+      /* Theme Toggle */
+      .theme-toggle {
+        position: fixed;
+        top: 20px;
+        right: 120px;
+        z-index: 1000;
+        background: var(--navbar-bg);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        padding: 10px 20px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text-color);
+        font-size: 14px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        animation: slideIn 0.5s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .theme-toggle:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateY(-100px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      /* Navbar styles */
+      .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 20px;
+        background: var(--navbar-bg);
+        backdrop-filter: blur(10px);
+        box-shadow: var(--shadow);
+        position: relative;
+        z-index: 100;
+        animation: navbarAppear 0.8s ease;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      @keyframes navbarAppear {
+        from {
+          transform: translateY(-100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .navbar .logo {
+        height: 50px;
+        margin-right: 10px;
+        border-radius: 4px;
+        transition: transform 0.3s ease;
+      }
+
+      .navbar .logo:hover {
+        transform: rotate(360deg) scale(1.1);
+      }
+
+      .navbar .brand {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        color: inherit;
+        font-size: 1.2rem;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .navbar .site-name {
+        margin-left: 8px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .navbar .site-name::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+        transform: translateX(-100%);
+        transition: transform 0.5s ease;
+      }
+
+      .navbar .brand:hover .site-name::after {
+        transform: translateX(100%);
+      }
+
+      .dropdown {
+        position: relative;
+      }
+
+      /* Botón mejorado */
+      .button {
+        position: relative;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+        padding-block: 0.5rem;
+        padding-inline: 1.25rem;
+        background-color: var(--button-bg);
+        border-radius: 9999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--button-text);
+        gap: 10px;
+        font-weight: bold;
+        border: 3px solid #ffffff4d;
+        outline: none;
+        overflow: hidden;
+        font-size: 15px;
+        cursor: pointer;
+        animation: buttonPulse 2s infinite;
+      }
+
+      @keyframes buttonPulse {
+        0%, 100% {
+          box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+        }
+      }
+
+      .icon {
+        width: 24px;
+        height: 24px;
+        transition: all 0.3s ease-in-out;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .button:hover {
+        transform: scale(1.05) translateY(-2px);
+        border-color: rgba(0, 212, 255, 0.6);
+      }
+
+      .button:hover .icon {
+        transform: translate(4px) rotate(180deg);
+      }
+
+      .button:hover::before {
+        animation: shine 1.5s ease-out infinite;
+      }
+
+      .button::before {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 100%;
+        background-image: linear-gradient(
+          120deg,
+          rgba(255, 255, 255, 0) 30%,
+          rgba(255, 255, 255, 0.8),
+          rgba(255, 255, 255, 0) 70%
+        );
+        top: 0;
+        left: -100px;
+        opacity: 0.6;
+      }
+
+      @keyframes shine {
+        0% {
+          left: -100px;
+        }
+        60% {
+          left: 100%;
+        }
+        to {
+          left: 100%;
+        }
+      }
+
+      .dropdown-content {
+        position: absolute;
+        top: 110%;
+        right: 0;
+        background: var(--dropdown-bg);
+        min-width: 180px;
+        border-radius: 6px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: all 0.3s ease;
+        z-index: 1000;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .dropdown-content a {
+        display: block;
+        padding: 12px;
+        text-decoration: none;
+        color: var(--text-color);
+        transition: all 0.2s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .dropdown-content a::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+        transform: translateX(-100%);
+        transition: transform 0.5s ease;
+      }
+
+      .dropdown-content a:hover::before {
+        transform: translateX(100%);
+      }
+
+      .dropdown-content a:hover {
+        background: var(--dropdown-hover);
+        padding-left: 20px;
+      }
+
+      .dropdown.show .dropdown-content {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      /* Hero Section Styles */
+      .hero-section {
+        position: relative;
+        width: 100%;
+        height: 450px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        margin-bottom: 20px;
+        animation: heroAppear 1s ease;
+      }
+
+      @keyframes heroAppear {
+        from {
+          opacity: 0;
+          transform: scale(1.1);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .hero-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+        transition: transform 10s ease;
+      }
+
+      .hero-section:hover .hero-image {
+        transform: scale(1.1);
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        padding: 20px;
+        background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,212,255,0.3));
+        backdrop-filter: blur(5px);
+        border-radius: 8px;
+        max-width: 80%;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        animation: contentFloat 3s infinite ease-in-out;
+      }
+
+      @keyframes contentFloat {
+        0%, 100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .hero-content h1 {
+        color: white;
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        text-shadow: 0 0 20px rgba(0,212,255,0.5);
+        animation: textGlow 2s infinite alternate;
+      }
+
+      @keyframes textGlow {
+        from {
+          text-shadow: 0 0 20px rgba(0,212,255,0.5);
+        }
+        to {
+          text-shadow: 0 0 40px rgba(0,212,255,0.8);
+        }
+      }
+
+      .hero-content p {
+        color: white;
+        font-size: 1.2em;
+        opacity: 0.9;
+      }
+
+      /* Content sections */
+      main {
+        position: relative;
+        z-index: 2;
+        padding: 20px;
+      }
+
+      .content-section {
+        display: none;
+        padding: 20px 40px;
+        background: var(--section-bg);
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        margin: 20px auto;
+        max-width: 1200px;
+        animation: sectionAppear 0.5s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      @keyframes sectionAppear {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .content-section.active {
+        display: block;
+      }
+
+      .content-section h1 {
+        color: var(--text-color);
+        margin-bottom: 20px;
+        position: relative;
+        display: inline-block;
+      }
+
+      .content-section h1::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #00d4ff, #ff00ff);
+        transition: width 0.5s ease;
+      }
+
+      .content-section.active h1::after {
+        width: 100%;
+      }
+
+      /* Media Queries */
+      @media (max-width: 768px) {
+        .hero-section {
+          height: 350px;
+        }
+        .hero-content h1 {
+          font-size: 2em;
+        }
+        .hero-content p {
+          font-size: 1em;
+        }
+        .theme-toggle {
+          right: 20px;
+          top: 80px;
+          font-size: 12px;
+          padding: 8px 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Partículas animadas -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Botón de modo oscuro/claro -->
+    <div class="theme-toggle" id="themeToggle">
+      <span id="themeIcon">🌙</span>
+      <span id="themeText">Modo Oscuro</span>
+    </div>
+
+    <nav class="navbar">
+      <a class="brand" id="brand-link">
+        <img src="images/logo.png" alt="Logo" class="logo" onerror="this.src='https://via.placeholder.com/50?text=Logo'"/>
+        <span class="site-name">amandarina.cl</span>
+      </a>
+      <div class="dropdown">
+        <button class="button" onclick="toggleDropdown()">
+          Menú <span class="icon">▼</span>
+        </button>
+        <div class="dropdown-content">
+          <a href="#inicio">✨ Inicio</a>
+          <a href="#servicios">⚡ Servicios</a>
+          <a href="#portafolio">🚀 Portafolio</a>
+          <a href="#contacto">📱 Contacto</a>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero-section">
+      <img src="images/img gio.jpeg" alt="Imagen de Héroe" class="hero-image" onerror="this.src='https://via.placeholder.com/1200x400?text=Hero+Image'"/>
+      <div class="hero-content">
+        <h1>✨ amandarina.cl ✨</h1>
+        <p>Transformando ideas en experiencias digitales futuristas</p>
+      </div>
+    </section>
+
+    <main>
+      <section id="inicio" class="content-section active">
+        <h1>🚀 Bienvenido al Futuro</h1>
+        <p>Explora un mundo de posibilidades digitales con diseño innovador y tecnología de vanguardia.</p>
+      </section>
+
+      <section id="servicios" class="content-section">
+        <h1>⚡ Servicios Innovadores</h1>
+        <p>Descubre nuestros servicios de diseño web, desarrollo de aplicaciones y experiencias interactivas.</p>
+      </section>
+
+      <section id="portafolio" class="content-section">
+        <h1>💫 Portafolio Digital</h1>
+        <p>Proyectos que marcan la diferencia en la era digital.</p>
+      </section>
+
+      <section id="contacto" class="content-section">
+        <h1>📡 Conéctate</h1>
+        <p>Estamos listos para crear algo increíble juntos.</p>
+      </section>
+    </main>
+
+    <script>
+      // Sistema de partículas
+      function createParticles() {
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+          const particle = document.createElement('div');
+          particle.className = 'particle';
+          const size = Math.random() * 5 + 2;
+          particle.style.width = size + 'px';
+          particle.style.height = size + 'px';
+          particle.style.left = Math.random() * 100 + '%';
+          particle.style.top = Math.random() * 100 + '%';
+          particle.style.animationDelay = Math.random() * 5 + 's';
+          particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+          particle.style.background = `rgba(${Math.random() * 100 + 155}, ${Math.random() * 100 + 155}, 255, ${Math.random() * 0.5 + 0.3})`;
+          particlesContainer.appendChild(particle);
+        }
+      }
+
+      // Toggle tema oscuro/claro
+      function toggleTheme() {
+        const html = document.documentElement;
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+        const currentTheme = html.getAttribute('data-theme');
+        
+        if (currentTheme === 'dark') {
+          html.removeAttribute('data-theme');
+          themeIcon.innerText = '🌙';
+          themeText.innerText = 'Modo Oscuro';
+        } else {
+          html.setAttribute('data-theme', 'dark');
+          themeIcon.innerText = '☀️';
+          themeText.innerText = 'Modo Claro';
+        }
+        
+        // Animación del botón
+        const toggle = document.getElementById('themeToggle');
+        toggle.style.transform = 'scale(1.1)';
+        setTimeout(() => {
+          toggle.style.transform = '';
+        }, 200);
+      }
+
+      // Función para mostrar secciones
+      function toggleDropdown() {
+        document.querySelector(".dropdown").classList.toggle("show");
+      }
+
+      function showSection(targetId, event) {
+        if (event) event.preventDefault();
+
+        document.querySelectorAll(".content-section").forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const targetSection = document.getElementById(targetId);
+        if (targetSection) {
+          targetSection.classList.add("active");
+        }
+
+        // Cierra el menú desplegable después de la selección
+        document.querySelector(".dropdown.show")?.classList.remove("show");
+      }
+
+      // Event Listeners
+      window.addEventListener("click", function (event) {
+        if (!event.target.closest(".dropdown")) {
+          document.querySelector(".dropdown.show")?.classList.remove("show");
+        }
+      });
+
+      document.querySelectorAll(".dropdown-content a").forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          const targetId = this.getAttribute("href").substring(1);
+          showSection(targetId, e);
+        });
+      });
+
+      document.getElementById("brand-link").addEventListener("click", function (e) {
+        showSection("inicio", e);
+      });
+
+      document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+
+      // Inicializar partículas
+      createParticles();
+
+      // Animación de entrada para los enlaces del menú
+      document.querySelectorAll('.dropdown-content a').forEach((link, index) => {
+        link.style.animation = `slideIn 0.3s ease ${index * 0.1}s backwards`;
+      });
+    </script>
+  </body>
+</html>

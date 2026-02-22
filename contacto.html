@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Contacto - amandarina.cl</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f0f2f5;
+        margin: 0;
+      }
+
+      .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 20px;
+        background: white;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .navbar > * {
+        margin: 0 10px;
+      }
+
+      .navbar .logo {
+        height: 50px;
+        margin-right: 10px;
+        border-radius: 4px;
+      }
+
+      .navbar .brand {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        color: inherit;
+        font-size: 1.2rem;
+        font-weight: bold;
+      }
+
+      .navbar .site-name {
+        margin-left: 8px;
+      }
+
+      .dropdown {
+        position: relative;
+      }
+
+      .dropdown button {
+        background: #0078d7;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.3s ease;
+      }
+
+      .dropdown button:hover {
+        background: #005fa3;
+      }
+
+      .dropdown-content {
+        position: absolute;
+        top: 110%;
+        left: 0;
+        background: white;
+        min-width: 180px;
+        border-radius: 6px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: all 0.3s ease;
+      }
+
+      .dropdown-content a {
+        display: block;
+        padding: 12px;
+        text-decoration: none;
+        color: #333;
+        transition: background 0.2s ease;
+      }
+
+      .dropdown-content a:hover {
+        background: #f0f0f0;
+      }
+
+      .dropdown.show .dropdown-content {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Logo" class="logo" />
+        <span class="site-name">amandarina.cl</span>
+      </a>
+      <div class="dropdown">
+        <button onclick="toggleDropdown()">Menú ▼</button>
+        <div class="dropdown-content">
+          <a href="inicio.html">Inicio</a>
+          <a href="servicios.html">Servicios</a>
+          <a href="portafolio.html">Portafolio</a>
+          <a href="contacto.html">Contacto</a>
+        </div>
+      </div>
+    </nav>
+
+    <h1>Contacto</h1>
+    <p>Formulario o información de contacto.</p>
+
+    <script>
+      function toggleDropdown() {
+        document.querySelector(".dropdown").classList.toggle("show");
+      }
+
+      window.onclick = function (event) {
+        if (!event.target.matches(".dropdown button")) {
+          document.querySelector(".dropdown").classList.remove("show");
+        }
+      };
+    </script>
+  </body>
+</html>
